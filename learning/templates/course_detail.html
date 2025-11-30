@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Course Details{% endblock %}
+
+{% block content %}
+<h2>{{ course.title }}</h2>
+
+<p><strong>Description:</strong> {{ course.description }}</p>
+<p><strong>Duration:</strong> {{ course.duration }}</p>
+
+<a href="{% url 'courses_list' %}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

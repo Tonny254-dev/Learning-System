@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Trainer Details{% endblock %}
+
+{% block content %}
+<h2>{{ trainer.name }}</h2>
+
+<p><strong>Bio:</strong> {{ trainer.bio }}</p>
+<p><strong>Experience:</strong> {{ trainer.experience_years }} years</p>
+
+<a href="{% url 'trainer_list' %}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}

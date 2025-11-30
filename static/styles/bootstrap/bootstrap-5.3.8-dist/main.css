@@ -1,0 +1,185 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: #00793e; 
+}
+
+a {
+    text-decoration: none;
+    color: #00793e;
+}
+
+a:hover {
+    color: #005c2e;
+}
+
+
+.navbar {
+    background-color: #00793e;
+    padding: 0.8rem 1rem;
+}
+
+.navbar .navbar-brand {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.navbar .navbar-nav .nav-link {
+    color: #ffffff;
+    margin-right: 1rem;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+    color: #b68f54; 
+}
+
+
+.sidebar {
+    background-color: #1f1f1f; 
+    color: #fff;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.sidebar a {
+    display: block;
+    padding: 0.7rem 1rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background-color: #00793e;
+    color: #fff;
+}
+
+.main-content {
+    padding: 2rem;
+}
+
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background-color: #00793e;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+table th, table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+table th {
+    background-color: #00793e;
+    color: #fff;
+}
+
+table tr:hover {
+    background-color: #e9f5ef;
+}
+
+form {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    border-color: #00793e;
+    outline: none;
+}
+
+form label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+
+.btn-primary {
+    background-color: #00793e;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #005c2e;
+}
+.btn-secondary {
+    background-color: #b68f54;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #8a6d42;
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        min-height: auto;
+        padding: 0.5rem;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar .navbar-nav {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}

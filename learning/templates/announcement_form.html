@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if announcement %}Edit Announcement{% else %}Add Announcement{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if announcement %}Edit Announcement{% else %}Add Announcement{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input class="form-control" type="text" name="title" value="{{ announcement.title|default:'' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Message</label>
+        <textarea class="form-control" name="message">{{ announcement.message|default:'' }}</textarea>
+    </div>
+
+    <button class="btn btn-success" type="submit">Save</button>
+</form>
+
+{% endblock %}

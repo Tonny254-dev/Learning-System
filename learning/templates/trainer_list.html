@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Trainers{% endblock %}
+
+{% block content %}
+<h1>Trainers</h1>
+<a href="{% url 'trainer_create' %}">Add New Trainer</a>
+<div class="card-body">
+        <table class="table table-hover">
+        <thead class="table-dark">
+        
+    <tr>
+        <th>Name</th>
+        <th>Bio</th>
+        <th>Experience (Years)</th>
+        <th>Actions</th>
+    </tr>
+    {% for trainer in trainers %}
+    <tr>
+        <td>{{ trainer.name }}</td>
+        <td>{{ trainer.bio }}</td>
+        <td>{{ trainer.experience_years }}</td>
+        <td>
+            <a href="{% url 'trainer_edit' trainer.id %}">Edit</a> |
+            <a href="{% url 'trainer_delete' trainer.id %}"
+               onclick="return confirm('Are you sure you want to delete the trainer: {{ trainer.name }}?');">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

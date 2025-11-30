@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if course %}Edit Course{% else %}Add Course{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if course %}Edit Course{% else %}Add Course{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input class="form-control" type="text" name="title" value="{{ course.title|default:'' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control" name="description">{{ course.description|default:'' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Duration</label>
+        <input class="form-control" type="text" name="duration" value="{{ course.duration|default:'' }}">
+    </div>
+
+    <button class="btn btn-success" type="submit">Save</button>
+</form>
+
+{% endblock %}

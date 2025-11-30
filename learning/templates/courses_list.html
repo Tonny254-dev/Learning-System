@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1>Courses</h1>
+<a href="{% url 'course_create' %}" class="btn btn-success mb-3">Add New Course</a>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.title }}</td>
+            <td>{{ course.description }}</td>
+            <td>{{ course.duration }}</td>
+            <td>
+                <a href="{% url 'course_edit' course.id %}" class="btn btn-sm btn-primary">Edit</a>
+                <a href="{% url 'course_delete' course.id %}" 
+                   onclick="return confirm('Are you sure you want to delete the course: {{ course.title }}?');"
+                   class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

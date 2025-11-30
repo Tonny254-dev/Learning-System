@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Announcements{% endblock %}
+
+{% block content %}
+<h1>Announcements</h1>
+<a href="{% url 'announcement_create' %}">Add New Announcement</a>
+<div class="card-body">
+    <table class="table table-hover">
+    <thead class="table-dark">
+                <tr>
+        <th>Title</th>
+        <th>Message</th>
+        <th>Actions</th>
+    </tr>
+    {% for announcement in announcements %}
+    <tr>
+        <td>{{ announcement.title }}</td>
+        <td>{{ announcement.message }}</td>
+        <td>
+            <a href="{% url 'announcement_edit' announcement.id %}">Edit</a> |
+            <a href="{% url 'announcement_delete' announcement.id %}"
+               onclick="return confirm('Are you sure you want to delete the announcement: {{ announcement.title }}?');">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
